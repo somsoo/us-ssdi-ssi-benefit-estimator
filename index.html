@@ -1,588 +1,97 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SSDI &amp; SSI Benefit Estimator</title>
-<meta name="description" content="Estimate Social Security Disability and Supplemental Security Income benefits.">
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monthly support budget · Enjoy OnePage</title>
+<meta name="description" content="Use confirmed payments from your own documents. The balance compares those payments with costs and does not determine eligibility.">
+<meta property="og:title" content="Monthly support budget"><meta property="og:description" content="Use confirmed payments from your own documents. The balance compares those payments with costs and does not determine eligibility.">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://us-ssdi-ssi-benefit-estimator.enjoy-onepage.com/">
-<meta name="theme-color" content="#4338ca">
 <link rel="icon" href="/favicon.ico">
-<meta property="og:locale" content="en_US">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="SSDI &amp; SSI Benefit Estimator">
-<meta property="og:title" content="SSDI &amp; SSI Benefit Estimator">
-<meta property="og:description" content="Estimate Social Security Disability and Supplemental Security Income benefits.">
 <meta property="og:url" content="https://us-ssdi-ssi-benefit-estimator.enjoy-onepage.com/">
 <meta property="og:image" content="https://us-ssdi-ssi-benefit-estimator.enjoy-onepage.com/og-image.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="SSDI &amp; SSI Benefit Estimator">
-<meta name="twitter:description" content="Estimate Social Security Disability and Supplemental Security Income benefits.">
-<meta name="twitter:image" content="https://us-ssdi-ssi-benefit-estimator.enjoy-onepage.com/og-image.png">
-<link rel="alternate" type="application/rss+xml" title="SSDI SSI Estimator RSS" href="https://us-ssdi-ssi-benefit-estimator.enjoy-onepage.com/rss.xml">
-<link rel="sitemap" type="application/xml" href="https://us-ssdi-ssi-benefit-estimator.enjoy-onepage.com/sitemap.xml">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebApplication",
-      "@id": "https://us-ssdi-ssi-benefit-estimator.enjoy-onepage.com/#webapp",
-      "name": "SSDI & SSI Benefit Estimator",
-      "url": "https://us-ssdi-ssi-benefit-estimator.enjoy-onepage.com/",
-      "applicationCategory": "GovernmentApplication",
-      "operatingSystem": "All",
-      "inLanguage": "en",
-      "description": "Interactive calculator estimating SSDI and SSI disability payment amounts, work credit requirements, and SGA earnings thresholds.",
-      "image": "https://us-ssdi-ssi-benefit-estimator.enjoy-onepage.com/og-image.png",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://us-ssdi-ssi-benefit-estimator.enjoy-onepage.com/#faq",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "What is the key difference between SSDI and SSI disability benefits?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "SSDI is an earned insurance benefit funded by payroll FICA taxes based on your work history, while SSI is a needs-based program for disabled individuals with limited income and assets."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can I work while receiving SSDI disability payments?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes, but your gross monthly earnings cannot exceed the Substantial Gainful Activity (SGA) limit of $1,620 for non-blind individuals (or $2,700 for blind individuals) unless in a Trial Work Period."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can I receive both SSDI and SSI benefits at the same time?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes, this is known as concurrent benefits. If your monthly SSDI payment is less than the maximum SSI federal benefit rate plus $20, SSI can supplement the difference."
-          }
-        }
-      ]
-    }
-  ]
-}
-</script>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2228289204702106" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Monthly support budget", "url": "https://us-ssdi-ssi-benefit-estimator.enjoy-onepage.com/", "description": "Use confirmed payments from your own documents. The balance compares those payments with costs and does not determine eligibility.", "operatingSystem": "Web", "applicationCategory": "UtilitiesApplication", "inLanguage": "en"}</script>
 <style>
-  :root {
-    --primary: #4338ca;
-    --primary-hover: #3730a3;
-    --border: #e2e8f0;
-    --bg: #f8fafc;
-    --surface: #ffffff;
-    --text-main: #0f172a;
-    --text-muted: #64748b;
-    --radius: 12px;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    background: var(--bg);
-    color: var(--text-main);
-    line-height: 1.5;
-    padding: 0 16px;
-  }
-  .container { max-width: 1040px; margin: 0 auto; padding: 24px 0 48px; }
-  header { text-align: center; margin-bottom: 24px; }
-  header h1 { font-size: 1.85rem; font-weight: 800; color: #1e293b; margin-bottom: 6px; }
-  header p { font-size: 0.95rem; color: var(--text-muted); }
-
-  .manual-ad-box {
-    margin: 16px auto;
-    text-align: center;
-    background: transparent;
-  }
-
-  .grid2 {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 20px;
-    margin-bottom: 24px;
-  }
-  @media (min-width: 768px) {
-    .grid2 { grid-template-columns: 1fr 1fr; }
-  }
-
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 24px;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.03);
-  }
-  .card h2 {
-    font-size: 1.15rem;
-    font-weight: 700;
-    margin-bottom: 14px;
-    color: #1e293b;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .form-group { margin-bottom: 14px; }
-  .form-label { display: block; font-size: 0.82rem; font-weight: 600; color: #334155; margin-bottom: 4px; }
-  .form-input, .form-select {
-    width: 100%;
-    padding: 9px 12px;
-    font-size: 0.9rem;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
-    outline: none;
-    background: #ffffff;
-  }
-  .form-input:focus, .form-select:focus {
-    border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(67,56,202,0.12);
-  }
-
-  .summary-banner {
-    background: #eef2ff;
-    border: 2px solid #c7d2fe;
-    border-radius: 12px;
-    padding: 20px;
-    text-align: center;
-    margin-bottom: 18px;
-  }
-  .summary-title { font-size: 0.82rem; font-weight: 700; text-transform: uppercase; color: #3730a3; letter-spacing: 0.05em; margin-bottom: 4px; }
-  .summary-value { font-size: 2.1rem; font-weight: 800; color: #1e1b4b; font-family: ui-monospace, SFMono-Regular, monospace; }
-  .summary-sub { font-size: 0.8rem; color: #4338ca; font-weight: 600; margin-top: 4px; }
-
-  .dual-stat {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin-bottom: 16px;
-  }
-  .stat-card {
-    background: #f8fafc;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 12px;
-    text-align: center;
-  }
-  .stat-card .v { font-size: 1.15rem; font-weight: 800; color: #1e293b; }
-  .stat-card .l { font-size: 0.72rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; }
-
-  .breakdown-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.85rem;
-    margin-bottom: 16px;
-  }
-  .breakdown-table tr { border-bottom: 1px solid #f1f5f9; }
-  .breakdown-table tr:last-child { border-bottom: none; }
-  .breakdown-table td { padding: 8px 4px; }
-  .breakdown-table .k { color: var(--text-muted); font-weight: 500; }
-  .breakdown-table .v { text-align: right; font-weight: 700; color: #1e293b; }
-
-  .elig-tag {
-    padding: 8px 12px;
-    border-radius: 8px;
-    font-size: 0.8rem;
-    font-weight: 600;
-    margin-bottom: 8px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .elig-pass { background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
-  .elig-warn { background: #fffbeb; color: #92400e; border: 1px solid #fde68a; }
-
-  .info-section {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 24px;
-    margin-bottom: 24px;
-  }
-  .info-section h2 { font-size: 1.2rem; font-weight: 700; color: #1e293b; margin-bottom: 16px; }
-  .info-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-  @media (min-width: 640px) {
-    .info-grid { grid-template-columns: repeat(3, 1fr); }
-  }
-  .how-step {
-    background: #f8fafc;
-    padding: 16px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-  }
-  .how-step .step-num {
-    display: inline-block;
-    width: 26px;
-    height: 26px;
-    line-height: 26px;
-    background: var(--primary);
-    color: #fff;
-    font-size: 0.8rem;
-    font-weight: 800;
-    border-radius: 50%;
-    text-align: center;
-    margin-bottom: 8px;
-  }
-  .how-step h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 4px; color: #1e293b; }
-  .how-step p { font-size: 0.82rem; color: var(--text-muted); line-height: 1.45; }
-
-  .faq-list { margin-top: 14px; }
-  .faq-item {
-    border-bottom: 1px solid var(--border);
-    padding: 12px 0;
-  }
-  .faq-item:last-child { border-bottom: none; }
-  .faq-item h3 { font-size: 0.95rem; font-weight: 700; color: #1e293b; margin-bottom: 4px; }
-  .faq-item p { font-size: 0.85rem; color: #475569; line-height: 1.5; }
-
-  .toast {
-    position: fixed;
-    bottom: 20px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: #0f172a;
-    color: #fff;
-    padding: 8px 16px;
-    border-radius: 8px;
-    font-size: .85rem;
-    box-shadow: 0 4px 12px rgba(0,0,0,.15);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity .2s;
-    z-index: 9999;
-  }
-  .toast.show { opacity: 1; }
-
-  footer {
-    text-align: center;
-    font-size: 0.82rem;
-    color: var(--text-muted);
-    border-top: 1px solid var(--border);
-    padding-top: 24px;
-  }
-  footer a { color: var(--text-muted); text-decoration: none; margin: 0 8px; }
-  footer a:hover { color: var(--text-main); text-decoration: underline; }
+*{box-sizing:border-box}body{margin:0;background:#f6f6f1;color:#182f32;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:16px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}main,header,footer{width:min(1100px,92%);margin:auto}header,footer,.bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}header{padding:20px 0;border-bottom:1px solid #d4dfda}header a{font-weight:850;text-decoration:none;color:#104c42;font-size:20px;letter-spacing:-.5px}header small{font-weight:700;color:#46645b}
+h1{font-size:clamp(29px,4vw,44px);line-height:1.2;letter-spacing:-.04em;margin:26px 0 8px}h2{font-size:19px;margin:0}p{margin:8px 0 20px}a{color:#145c50;text-underline-offset:4px}
+#workspace{display:grid;grid-template-columns:1.18fr 1fr;align-items:start;gap:20px;margin:20px 0}
+.sheet,.summary,.explain{padding:clamp(17px,2.7vw,32px);border-radius:22px;min-width:0}.sheet,.explain{background:white;border:1px solid #d5e1db}
+#fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px;margin:20px 0}
+label{display:flex;flex-direction:column;justify-content:space-between;font-size:14px;font-weight:700;color:#35524c;gap:6px}input{border:1px solid #b1c6be;color:#183830;background:#fcfdfb;border-radius:10px;width:100%;padding:13px 10px;font:inherit;font-size:17px;min-width:0}
+button{border:1px solid #b9d0c8;background:white;color:#0a5748;cursor:pointer;font:inherit;font-size:14px;font-weight:700;border-radius:12px;min-height:44px;padding:10px 14px}button:hover{background:#eaf7ef}button:disabled{opacity:.6;cursor:default}button:focus-visible,input:focus,a:focus-visible{outline:3px solid #e89924;outline-offset:3px}button.primary{background:#126151;color:white;border-color:transparent;width:100%;font-size:16px}button.primary:hover{background:#094237}
+.summary{background:#103e39;color:white}.summary h2{font-size:15px;color:#cce6db}#amount{display:block;font-size:clamp(25px,3vw,36px);font-weight:780;letter-spacing:-.03em;color:#c8f8d2;margin:14px 0;font-variant-numeric:tabular-nums}.summary hr{border:0;border-top:1px solid #42726c;margin:18px 0}.summary button{background:transparent;color:white;border-color:#7ca49e}.summary button:hover{background:#215b51}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}#status{font-size:14px;margin:12px 0 0;color:#e8faf0}
+#note{font-size:14px;color:#49645f;margin:12px 0 0}.explain{margin-top:20px}.explain p:last-child{margin-bottom:0}.adbox{margin:44px auto;max-width:100%;text-align:center;overflow:hidden}.adbox>small{display:block;color:#65766e;font-size:11px;margin-bottom:4px}.adbox:has(ins[data-ad-status="unfilled"]){display:none}footer{font-size:14px;padding:24px 0 40px;border-top:1px solid #d4dfda}
+@media(max-width:780px){#workspace{grid-template-columns:1fr}#fields{gap:14px 10px}}@media(max-width:380px){#fields{grid-template-columns:1fr}}
+@media print{.adbox,button,#next-step-tools,footer{display:none!important}.summary,.summary h2,#amount,#status{background:white;color:#12332b}#workspace{display:block}input{padding:4px}}
 </style>
-<script id="math-guard">
-// Global Math & DOM Output Guard: prevents NaN / Infinity leaks to UI
-(function() {
-  const origToLocaleString = Number.prototype.toLocaleString;
-  Number.prototype.toLocaleString = function(locales, options) {
-    if (!Number.isFinite(this.valueOf())) return '0';
-    return origToLocaleString.call(this, locales, options);
-  };
-  const origToFixed = Number.prototype.toFixed;
-  Number.prototype.toFixed = function(digits) {
-    if (!Number.isFinite(this.valueOf())) return '0';
-    return origToFixed.call(this, digits);
-  };
-})();
-</script>
-<style id="ad-cls-shield">
-  .ad-bottom { min-height: 280px !important; }
-  .ad-bottom ins { min-height: 280px !important; }
-</style>
-<style id="global-quality-shield">
-  html, body {
-    max-width: 100%;
-    overflow-x: hidden;
-    word-break: keep-all;
-    overflow-wrap: break-word;
-  }
-  .ad-bottom, .ad-bottom ins {
-    min-height: 280px !important;
-    background: transparent !important;
-  }
-  :focus-visible {
-    outline: 2px solid #2563eb !important;
-    outline-offset: 2px !important;
-  }
-</style>
-</head>
-<body>
-<div class="container">
-  <header>
-    <h1>SSDI &amp; SSI Benefit Estimator</h1>
-    <p>Estimate Social Security Disability Insurance (SSDI) and Supplemental Security Income (SSI) payments.</p>
-  </header>
-
-  <!-- ADSENSE START: top -->
-  <div class="manual-ad-box ad-top-banner" style="width: 100%; max-width: 960px; min-height: 100px; margin: 0 auto 16px; text-align: center; background: transparent;">
-    <ins class="adsbygoogle"
-         style="display:block; min-height: 100px;"
-         data-ad-client="ca-pub-2228289204702106"
-         data-ad-slot="3824727725"
-         data-ad-format="horizontal"
-         data-full-width-responsive="true"></ins>
-    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-  </div>
-  <!-- ADSENSE END: top -->
-
-  <div class="grid2">
-    <section class="card">
-      <h2>Earnings &amp; Financial Profile</h2>
-
-      <div class="form-group">
-        <label class="form-label" for="avgAnnualEarnings">Average Recent Annual Earnings ($)</label>
-        <input type="number" id="avgAnnualEarnings" class="form-input" value="48000" min="0" step="1000" inputmode="numeric">
-      </div>
-
-      <div class="form-group">
-        <label class="form-label" for="workYears">Years Worked with Social Security FICA Taxes</label>
-        <input type="number" id="workYears" class="form-input" value="12" min="1" max="45" inputmode="numeric">
-      </div>
-
-      <div class="form-group">
-        <label class="form-label" for="monthlyEarned">Current Monthly Earnings from Work ($)</label>
-        <input type="number" id="monthlyEarned" class="form-input" value="400" min="0" step="50" inputmode="numeric">
-      </div>
-
-      <div class="form-group">
-        <label class="form-label" for="maritalStatus">Marital Status (For SSI Eligibility)</label>
-        <select id="maritalStatus" class="form-select">
-          <option value="single" selected>Individual Filer (Max SSI: $943/mo)</option>
-          <option value="couple">Eligible Couple (Max SSI: $1,415/mo)</option>
-        </select>
-      </div>
-
-      <div class="form-group">
-        <label class="form-label" for="totalAssets">Countable Financial Assets ($)</label>
-        <input type="number" id="totalAssets" class="form-input" value="1200" min="0" step="100" inputmode="numeric">
-      </div>
-    </section>
-
-    <section class="card">
-      <h2>Estimated Monthly Benefits</h2>
-
-      <div class="summary-banner">
-        <div class="summary-title">Total Estimated Monthly Payment</div>
-        <div class="summary-value" id="valTotalDisability">$1,720 / mo</div>
-        <div class="summary-sub" id="valAnnualDisability">Annual Benefit: $20,640 / yr</div>
-      </div>
-
-      <div class="dual-stat">
-        <div class="stat-card">
-          <div class="v" id="valSsdiAmt">$1,720 / mo</div>
-          <div class="l">SSDI (Work History)</div>
-        </div>
-        <div class="stat-card">
-          <div class="v" id="valSsiAmt">$0 / mo</div>
-          <div class="l">SSI (Needs Based)</div>
-        </div>
-      </div>
-
-      <div class="elig-tag elig-pass" id="sgaTag">
-        <span>SGA Earnings Status:</span>
-        <span id="sgaStatus">Under $1,620 Limit (Eligible)</span>
-      </div>
-
-      <div class="elig-tag elig-pass" id="assetTag">
-        <span>SSI Asset Test ($2k cap):</span>
-        <span id="assetStatus">Passed ($1,200)</span>
-      </div>
-
-      <table class="breakdown-table">
-        <tbody>
-          <tr>
-            <td class="k">Substantial Gainful Activity (SGA) Cap:</td>
-            <td class="v">$1,620 / mo</td>
-          </tr>
-          <tr>
-            <td class="k">SSDI Work Credits Requirement:</td>
-            <td class="v" id="valCredits">Passed (40+ Credits)</td>
-          </tr>
-          <tr>
-            <td class="k">Health Coverage Bridge:</td>
-            <td class="v" id="valHealthBridge">Medicare (after 24 mos)</td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
-  </div>
-  <!-- ADSENSE START: mid -->
-  <div class="manual-ad-box ad-mid-banner" style="width: 100%; max-width: 960px; min-height: 250px; margin: 20px auto; text-align: center; background: transparent;">
-    <ins class="adsbygoogle"
-         style="display:block; min-height: 250px;"
-         data-ad-client="ca-pub-2228289204702106"
-         data-ad-slot="1186914926"
-         data-ad-format="rectangle,horizontal"
-         data-full-width-responsive="true"></ins>
-    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-  </div>
-  <!-- ADSENSE END: mid -->
-
-  <section class="info-section">
-    <h2>How Disability Benefits are Evaluated</h2>
-    <div class="info-grid">
-      <div class="how-step">
-        <span class="step-num">1</span>
-        <h3>Work History Check</h3>
-        <p>SSDI checks whether you earned at least 20 Social Security credits during the 10 years before disability.</p>
-      </div>
-      <div class="how-step">
-        <span class="step-num">2</span>
-        <h3>SGA Wage Screen</h3>
-        <p>Gross work earnings must remain below the federal Substantial Gainful Activity (SGA) threshold ($1,620/mo).</p>
-      </div>
-      <div class="how-step">
-        <span class="step-num">3</span>
-        <h3>Calculate Monthly Sum</h3>
-        <p>SSDI is determined by indexed past wages, while SSI provides a needs-based monthly floor up to $943/mo.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="info-section">
-    <h2>Frequently Asked Questions</h2>
-    <div class="faq-list">
-      <div class="faq-item"><h3>What is the key difference between SSDI and SSI disability benefits?</h3><p>SSDI is an earned insurance benefit funded by payroll FICA taxes based on your work history, while SSI is a needs-based program for disabled individuals with limited income and assets.</p></div>
-      <div class="faq-item"><h3>Can I work while receiving SSDI disability payments?</h3><p>Yes, but your gross monthly earnings cannot exceed the Substantial Gainful Activity (SGA) limit of $1,620 for non-blind individuals (or $2,700 for blind individuals) unless in a Trial Work Period.</p></div>
-      <div class="faq-item"><h3>Can I receive both SSDI and SSI benefits at the same time?</h3><p>Yes, this is known as concurrent benefits. If your monthly SSDI payment is less than the maximum SSI federal benefit rate plus $20, SSI can supplement the difference.</p></div>
-    </div>
-  </section>
-
-  <!-- ADSENSE START: bottom -->
-  <div class="manual-ad-box ad-bottom-banner" style="width: 100%; max-width: 960px; min-height: 280px; margin: 24px auto 16px; text-align: center; background: transparent;min-height:280px;">
-    <ins class="adsbygoogle"
-         style="display:block; min-height: 280px;"
-         data-ad-client="ca-pub-2228289204702106"
-         data-ad-slot="3416334507"
-         data-ad-format="auto"
-         data-full-width-responsive="true"></ins>
-    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-  </div>
-  <!-- ADSENSE END: bottom -->
-
-  <div id="global-ux-toast" class="toast" role="status" aria-live="polite"></div>
-
-  <footer>
-    <p>&copy; 2026 SSDI &amp; SSI Benefit Estimator. All rights reserved.</p>
-    <p style="margin-top: 8px;">
-      <a href="/privacy.html">Privacy Policy</a> &bull;
-      <a href="/terms.html">Terms of Service</a> &bull;
-      <a href="/disclaimer.html">Disclaimer</a>
-    </p>
-  </footer>
+<script async="" crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2228289204702106"></script>
+</head><body>
+<header><a href="https://enjoy-onepage.com/">Enjoy OnePage</a><small>MANUAL WORKSHEET</small></header>
+<main data-mode="direct-v1"><h1>Monthly support budget</h1><p>Use the figures in your own statement or quote. Compare two scenarios without signing in.</p>
+<div id="workspace">
+<form class="sheet" autocomplete="off" novalidate>
+<div class="bar"><h2>Your numbers</h2><button type="button" id="example">Try example</button></div>
+<div id="fields"><label>First monthly payment (USD)<input aria-label="First monthly payment (USD)" type="number" min="0" max="999999999999" step="any" required inputmode="decimal" id="v0"></label>
+<label>Second monthly payment (USD)<input aria-label="Second monthly payment (USD)" type="number" min="0" max="999999999999" step="any" required inputmode="decimal" id="v1"></label>
+<label>Monthly deductions (USD)<input aria-label="Monthly deductions (USD)" type="number" min="0" max="999999999999" step="any" required inputmode="decimal" id="v2"></label>
+<label>Monthly costs (USD)<input aria-label="Monthly costs (USD)" type="number" min="0" max="999999999999" step="any" required inputmode="decimal" id="v3"></label></div>
+<button class="primary" type="submit">Calculate</button>
+<div class="actions"><button type="button" id="reset">Reset</button></div>
+<p id="note">Enter 0 for unused amounts. Sample values are fictional.</p></form>
+<section class="summary"><h2>Monthly balance</h2><output id="amount" aria-live="polite">—</output>
+<span id="other"></span><hr><div id="dif"></div>
+<div class="actions"><button id="compare" disabled>Set baseline</button><button id="copy" disabled>Copy</button><button id="csv" disabled>CSV</button><button id="print" disabled>Print</button></div>
+<p id="status" role="status">Enter your values or load an example.</p></section>
 </div>
-
-<!-- LOGIC START -->
+<section class="explain"><h2>How this works</h2><p>Use confirmed payments from your own documents. The balance compares those payments with costs and does not determine eligibility.</p><p>Calculation · First monthly payment + Second monthly payment − Monthly deductions − Monthly costs</p></section>
+<div class="adbox"><small>Advertisement</small><ins class="adsbygoogle" data-ad-client="ca-pub-2228289204702106" data-ad-format="horizontal" data-ad-slot="3824727725" data-full-width-responsive="true" style="display:block; min-height: 100px;"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+<section class="explain"><h2>Worked example</h2><p>First monthly payment (USD) 950, Second monthly payment (USD) 180, Monthly deductions (USD) 60, Monthly costs (USD) 1000 → Monthly balance $70</p><p>An illustration, not a determination of eligibility or an official amount. Confirm the inputs with the issuer.</p></section>
+<div class="adbox"><small>Advertisement</small><ins class="adsbygoogle" data-ad-client="ca-pub-2228289204702106" data-ad-format="rectangle,horizontal" data-ad-slot="1186914926" data-full-width-responsive="true" style="display:block; min-height: 250px;"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+<div id="next-step-tools" role="navigation" aria-label="Related tools" style="box-sizing:border-box;display:block;position:relative;clear:both;flex:0 0 auto;grid-column:1/-1;align-self:center;width:min(92%,780px);max-width:100%;margin:36px auto 26px;padding:18px;border:1px solid #d4e5e1;border-radius:18px;background:#eff7f4;color:#123d38;text-align:left;font:600 15px/1.5 system-ui,sans-serif;letter-spacing:normal"><strong style="display:block;font:700 16px/1.45 system-ui,sans-serif;color:#143f37;margin-bottom:10px">Related tools</strong><div style="display:flex;flex-wrap:wrap;gap:10px"><a href="https://us-envelope-budget-planner.enjoy-onepage.com/" referrerpolicy="no-referrer" style="box-sizing:border-box;position:static;display:flex;flex:1 1 245px;align-items:center;justify-content:space-between;gap:10px;min-width:0;min-height:48px;background:#fff;padding:12px 14px;color:#0f5347;border-radius:12px;border:1px solid #c7ddd6;text-decoration:underline;text-underline-offset:4px;font:inherit;overflow-wrap:anywhere;white-space:normal">Plan spending by category<span aria-hidden="true">→</span></a><a href="https://us-web-doc-scanner.enjoy-onepage.com/" referrerpolicy="no-referrer" style="box-sizing:border-box;position:static;display:flex;flex:1 1 245px;align-items:center;justify-content:space-between;gap:10px;min-width:0;min-height:48px;background:#fff;padding:12px 14px;color:#0f5347;border-radius:12px;border:1px solid #c7ddd6;text-decoration:underline;text-underline-offset:4px;font:inherit;overflow-wrap:anywhere;white-space:normal">Scan paperwork<span aria-hidden="true">→</span></a></div></div>
+<div class="adbox"><small>Advertisement</small><ins class="adsbygoogle" data-ad-client="ca-pub-2228289204702106" data-ad-format="auto" data-ad-slot="3416334507" data-full-width-responsive="true" style="display:block; min-height: 280px;"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+</main><footer><a href="/privacy.html">Privacy</a> <a href="/terms.html">Terms</a> <a href="/disclaimer.html">Disclaimer</a></footer>
 <script>
-(function() {
-  const avgAnnualEarningsEl = document.getElementById('avgAnnualEarnings');
-  const workYearsEl = document.getElementById('workYears');
-  const monthlyEarnedEl = document.getElementById('monthlyEarned');
-  const maritalStatusEl = document.getElementById('maritalStatus');
-  const totalAssetsEl = document.getElementById('totalAssets');
-
-  const valTotalDisabilityEl = document.getElementById('valTotalDisability');
-  const valAnnualDisabilityEl = document.getElementById('valAnnualDisability');
-  const valSsdiAmtEl = document.getElementById('valSsdiAmt');
-  const valSsiAmtEl = document.getElementById('valSsiAmt');
-  const sgaTagEl = document.getElementById('sgaTag');
-  const sgaStatusEl = document.getElementById('sgaStatus');
-  const assetTagEl = document.getElementById('assetTag');
-  const assetStatusEl = document.getElementById('assetStatus');
-  const valCreditsEl = document.getElementById('valCredits');
-  const valHealthBridgeEl = document.getElementById('valHealthBridge');
-
-  function fmt(n) {
-    return '$' + Math.round(n).toLocaleString('en-US');
-  }
-
-  function calculate() {
-    const annualEarnings = Math.max(0, Math.max(0, parseFloat(avgAnnualEarningsEl.value) || 0));
-    const workYears = Math.max(1, parseInt(workYearsEl.value, 10) || 1);
-    const monthlyEarned = Math.max(0, Math.max(0, parseFloat(monthlyEarnedEl.value) || 0));
-    const isCouple = maritalStatusEl.value === 'couple';
-    const assets = Math.max(0, Math.max(0, parseFloat(totalAssetsEl.value) || 0));
-
-    // 1. SGA screen ($1,620 non-blind limit for 2026)
-    const sgaLimit = 1620;
-    if (monthlyEarned >= sgaLimit) {
-      sgaTagEl.className = 'elig-tag elig-warn';
-      sgaStatusEl.textContent = 'Exceeds $' + sgaLimit + ' SGA Cap (May disqualify)';
-    } else {
-      sgaTagEl.className = 'elig-tag elig-pass';
-      sgaStatusEl.textContent = 'Under $' + sgaLimit + ' Limit (Eligible)';
-    }
-
-    // 2. SSDI Primary Insurance Amount (PIA) calculation based on AIME bend points
-    // AIME = monthly average
-    const aime = annualEarnings / 12;
-    let ssdiPia = 0;
-    if (workYears >= 5 && aime > 0) {
-      // 2026 bend points: 90% of first $1,174 + 32% of AIME up to $7,078 + 15% above
-      const p1 = Math.min(aime, 1174) * 0.90;
-      const p2 = (aime > 1174) ? (Math.min(aime, 7078) - 1174) * 0.32 : 0;
-      const p3 = (aime > 7078) ? (aime - 7078) * 0.15 : 0;
-      ssdiPia = Math.min(3822, p1 + p2 + p3);
-    }
-    valSsdiAmtEl.textContent = fmt(ssdiPia) + ' / mo';
-
-    // Credits
-    const credits = Math.min(40, workYears * 4);
-    valCreditsEl.textContent = (credits >= 20) ? ('Passed (' + credits + ' Credits)') : ('Warning: Only ' + credits + ' Credits');
-
-    // 3. SSI Needs-based calculation
-    const maxSsi = isCouple ? 1415 : 943;
-    const assetCap = isCouple ? 3000 : 2000;
-
-    let ssiAmt = 0;
-    const assetPass = assets <= assetCap;
-    if (assetPass) {
-      assetTagEl.className = 'elig-tag elig-pass';
-      assetStatusEl.textContent = 'Passed ($' + Math.round(assets).toLocaleString() + ' / $' + assetCap + ')';
-
-      // SSI countable income offset
-      // SSDI counts as unearned income (first $20 exempt)
-      const countableUnearned = Math.max(0, ssdiPia - 20);
-      // Earned income (first $65 exempt + 50% remainder)
-      const countableEarned = Math.max(0, (monthlyEarned - 65) / 2);
-
-      const totalCountable = countableUnearned + countableEarned;
-      ssiAmt = Math.max(0, maxSsi - totalCountable);
-    } else {
-      assetTagEl.className = 'elig-tag elig-warn';
-      assetStatusEl.textContent = 'Exceeds $' + assetCap + ' Cap ($' + Math.round(assets).toLocaleString() + ')';
-      ssiAmt = 0;
-    }
-    valSsiAmtEl.textContent = fmt(ssiAmt) + ' / mo';
-
-    // 4. Combined
-    const totalMonthly = ssdiPia + ssiAmt;
-    valTotalDisabilityEl.textContent = fmt(totalMonthly) + ' / mo';
-    valAnnualDisabilityEl.textContent = 'Annual Benefit: ' + fmt(totalMonthly * 12) + ' / yr';
-
-    // Health bridge
-    if (ssdiPia > 0 && ssiAmt > 0) {
-      valHealthBridgeEl.textContent = 'Medicaid (Immediate) + Medicare (24 mos)';
-    } else if (ssiAmt > 0) {
-      valHealthBridgeEl.textContent = 'Immediate State Medicaid';
-    } else if (ssdiPia > 0) {
-      valHealthBridgeEl.textContent = 'Medicare (after 24-month wait)';
-    } else {
-      valHealthBridgeEl.textContent = 'State Healthcare Marketplace';
-    }
-  }
-
-  [avgAnnualEarningsEl, workYearsEl, monthlyEarnedEl, maritalStatusEl, totalAssetsEl].forEach(el => {
-    el.addEventListener('input', calculate);
-    el.addEventListener('change', calculate);
-  });
-
-  calculate();
+(()=>{
+'use strict';
+const $=s=>document.getElementById(s),en=true,form=document.querySelector('form'),fields=[...form.querySelectorAll('input')],demo=[950,180,60,1000];
+const msg=(a,b)=>en?a:b,locale=en?'en-US':'ko-KR';
+const format=x=>new Intl.NumberFormat(locale,{"style": "currency", "currency": "USD"}).format(x)+"";
+const actions=['compare','copy','csv','print'];
+let anchor=null,rows=[],value=null,example=false;
+const max=Math.max,min=Math.min,cdiv=(x,y)=>y>0?x/y:NaN;
+const loan=(amount,rate,months)=>months<=0?NaN:max(0,amount)*(rate===0?months:-Math.expm1(-months*Math.log1p(rate/1200))/(rate/1200));
+function clearResults(note){
+ rows=[];value=null;$('amount').textContent='—';$('other').textContent='';$('dif').textContent='';$('status').textContent=note;
+ actions.forEach(id=>$(id).disabled=true);
+}
+function calc(submit){
+ const invalid=fields.find(f=>!f.validity.valid||!Number.isFinite(f.valueAsNumber));
+ if(invalid){
+  clearResults(msg('Complete each field within its range. Enter zero where applicable.','각 항목을 범위에 맞게 입력하세요. 해당 없는 항목은 0을 입력하세요.'));
+  if(submit)invalid.reportValidity();
+  return;
+ }
+ const [a,b,c,d,e,f,g]=fields.map(n=>n.valueAsNumber);
+ const total=a+b-c-d;
+ const second=a+b-c;
+ if(![total,second].every(n=>Number.isFinite(n)&&Math.abs(n)<1e13)){
+  clearResults(msg('Check the divisor and the size of the values.','나누는 값이 0인지, 금액이 너무 큰지 확인하세요.'));return
+ }
+ value=total;const other='Net payments';
+ $('amount').textContent=format(total);$('other').textContent=other+' · '+format(second);
+ $('dif').textContent=anchor===null?msg('Keep this result to compare another scenario.','이 결과를 기준으로 저장한 뒤 입력값을 바꿔 보세요.'):msg('Baseline ','기준 ')+format(anchor)+msg(' · Change ',' · 차이 ')+format(total-anchor);
+ $('status').textContent=example?msg('Illustration only. Replace the sample values.','가상 예시입니다. 실제 조건으로 바꿔 주세요.'):msg('Based on your entries.','직접 입력한 값으로 계산했습니다.');
+ rows=fields.map(n=>[n.parentElement.firstChild.textContent,n.value]);
+ rows.push(['Monthly balance',format(total)],[other,format(second)]);
+ if(anchor!==null)rows.push([msg('Baseline','비교 기준'),format(anchor)],[msg('Change','차이'),format(total-anchor)]);
+ actions.forEach(id=>$(id).disabled=false);
+}
+form.onsubmit=e=>{e.preventDefault();calc(true);if(value!==null&&innerWidth<=780)$('amount').scrollIntoView({block:'center'})};
+form.oninput=()=>{example=false;calc(false)};
+$('example').onclick=()=>{fields.forEach((f,i)=>f.value=demo[i]);example=true;anchor=null;calc(false)};
+$('reset').onclick=()=>{HTMLFormElement.prototype.reset.call(form);anchor=null;example=false;clearResults('Enter your values or load an example.');fields[0].focus()};
+$('compare').onclick=()=>{anchor=value;calc(false)};
+$('print').onclick=()=>window.print();
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(document.title+'\n'+rows.map(r=>r.join(' · ')).join('\n'));$('status').textContent=msg('Copied','복사했습니다.')}catch{$('status').textContent=msg('Copy unavailable. Use CSV.','복사가 제한되었습니다. CSV를 이용하세요.')}};
+$('csv').onclick=()=>{const link=document.createElement('a');link.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(x=>'"'+x.replaceAll('"','""')+'"').join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));link.download='worksheet.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)};
 })();
-</script>
-<!-- LOGIC END -->
-</body>
-</html>
+</script></body></html>
